@@ -18,7 +18,7 @@ class BatchClient extends HttpCent
      */
     public function invite(array $user = [], array $party = [], array $tag = [])
     {
-        return $this->httpPost('/cgi-bin/batch/invite', ['user' => $user, 'party' => $party, 'tag' => $tag]);
+        return $this->httpPostJson('/cgi-bin/batch/invite', ['user' => $user, 'party' => $party, 'tag' => $tag]);
     }
 
 
@@ -31,7 +31,7 @@ class BatchClient extends HttpCent
      */
     public function syncUser($media_id, $param = [])
     {
-        return $this->httpPost('/cgi-bin/batch/syncuser', array_merge(['media_id' => $media_id], $param));
+        return $this->httpPostJson('/cgi-bin/batch/syncuser', array_merge(['media_id' => $media_id], $param));
     }
 
     /**
@@ -43,7 +43,7 @@ class BatchClient extends HttpCent
      */
     public function replaceUser($media_id, $param = [])
     {
-        return $this->httpPost('/cgi-bin/batch/replaceuser', array_merge(['media_id' => $media_id], $param));
+        return $this->httpPostJson('/cgi-bin/batch/replaceuser', array_merge(['media_id' => $media_id], $param));
     }
 
     /**
@@ -55,7 +55,7 @@ class BatchClient extends HttpCent
      */
     public function replaceparty($media_id, $param = [])
     {
-        return $this->httpPost('/cgi-bin/batch/replaceparty', array_merge(['media_id' => $media_id], $param));
+        return $this->httpPostJson('/cgi-bin/batch/replaceparty', array_merge(['media_id' => $media_id], $param));
     }
 
 
@@ -68,7 +68,7 @@ class BatchClient extends HttpCent
      */
     public function getresult($media_id, $param = [])
     {
-        return $this->httpPost('/cgi-bin/batch/getresult', array_merge(['media_id' => $media_id], $param));
+        return $this->httpGet('/cgi-bin/batch/getresult', array_merge(['media_id' => $media_id], $param));
     }
 
 

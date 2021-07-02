@@ -20,17 +20,18 @@ class Client extends HttpCent
      */
     public function getPermitUserList($type = null)
     {
-        return $this->httpPost('/cgi-bin/msgaudit/get_permit_user_list', ['type' => $type]);
+        return $this->httpPostJson('/cgi-bin/msgaudit/get_permit_user_list', ['type' => $type]);
     }
 
     /**
      * 获取会话同意情况
+     * @param array $info [["userid"=>"XuJinSheng","exteranalopenid"=>"wmeDKaCQAAGd9oGiQWxVsAKwV2HxNAAA"]]
      * @return array|mixed|object|\Psr\Http\Message\ResponseInterface|\saber\WorkWechat\Core\Collection|string
      * @throws \GuzzleHttp\Exception\GuzzleException
      */
-    public function getCheckSingleAgree()
+    public function getCheckSingleAgree( $info )
     {
-        return $this->httpPost('/cgi-bin/msgaudit/check_single_agree');
+        return $this->httpPostJson('/cgi-bin/msgaudit/check_single_agree',['info'=>$info]);
     }
 
 
@@ -43,6 +44,6 @@ class Client extends HttpCent
      */
     public function getGroupChat($room_id)
     {
-        return $this->httpPost('/cgi-bin/msgaudit/check_single_agree',['roomid'=>$room_id]);
+        return $this->httpPostJson('/cgi-bin/msgaudit/groupchat/get',['roomid'=>$room_id]);
     }
 }

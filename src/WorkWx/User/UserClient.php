@@ -34,7 +34,7 @@ class UserClient extends HttpCent
             'email' => $email
         ];
         $data = array_merge($user_info, $data);
-        return $this->httpPost('/cgi-bin/user/create', $data);
+        return $this->httpPostJson('/cgi-bin/user/create', $data);
     }
 
 
@@ -63,7 +63,7 @@ class UserClient extends HttpCent
         ];
         $data = array_merge($user_info, $data);
 
-        return $this->httpPost('/cgi-bin/user/update', $data);
+        return $this->httpPostJson('/cgi-bin/user/update', $data);
     }
 
     /**
@@ -74,7 +74,7 @@ class UserClient extends HttpCent
      */
     public function delete($userid)
     {
-        return $this->httpPost('/cgi-bin/user/update', ['userid' => $userid]);
+        return $this->httpGet('/cgi-bin/user/update', ['userid' => $userid]);
     }
 
 
@@ -115,13 +115,13 @@ class UserClient extends HttpCent
 
     /**
      * userid转openid
-     * @param $user_id
+     * @param string $user_id
      * @return array|mixed|object|ResponseInterface|\saber\WorkWechat\Core\Collection|string
      * @throws \GuzzleHttp\Exception\GuzzleException
      */
     public function convertToOpenid($user_id)
     {
-        return $this->httpPost('/cgi-bin/user/convert_to_openid', ['department_id' => $user_id]);
+        return $this->httpPostJson('/cgi-bin/user/convert_to_openid', ['userid' => $user_id]);
     }
 
     /**
@@ -133,7 +133,7 @@ class UserClient extends HttpCent
      */
     public function convertToUserid($open_id)
     {
-        return $this->httpPost('/cgi-bin/user/convert_to_userid', ['openid' => $open_id]);
+        return $this->httpPostJson('/cgi-bin/user/convert_to_userid', ['openid' => $open_id]);
     }
 
 
@@ -145,7 +145,7 @@ class UserClient extends HttpCent
      */
     public function get_active_stat($date)
     {
-        return $this->httpPost('/cgi-bin/user/convert_to_userid', ['date' => $date]);
+        return $this->httpPostJson('/cgi-bin/user/convert_to_userid', ['date' => $date]);
     }
 
 

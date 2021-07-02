@@ -65,7 +65,7 @@ class ContactWayClient extends HttpCent
      */
     public function updateContactWay($configId, $param = [])
     {
-        $data = ['config_id' => $configId];
+        $data = [ 'config_id' => $configId ];
         return $this->httpPostJson('/cgi-bin/externalcontact/get_contact_way', array_merge($data, $param));
     }
 
@@ -78,6 +78,6 @@ class ContactWayClient extends HttpCent
      */
     public function delContactWay($configId)
     {
-        return $this->httpPostJson('/cgi-bin/externalcontact/del_contact_way', ['config_id' => $configId]);
+        return $this->httpPostJson('/cgi-bin/externalcontact/del_contact_way', [ 'config_id' => $configId ]);
     }
 }

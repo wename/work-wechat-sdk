@@ -22,7 +22,7 @@ class Client extends HttpCent
             'name' => $name,
             'parentid' => $parentid
         ];
-        return $this->httpPost('/cgi-bin/department/create', array_merge($data, $param));
+        return $this->httpPostJson('/cgi-bin/department/create', array_merge($data, $param));
     }
 
     /**
@@ -34,7 +34,7 @@ class Client extends HttpCent
      */
     public function update($id, $param = [])
     {
-        return $this->httpPost('/cgi-bin/department/update', array_merge(compact('id'), $param));
+        return $this->httpPostJson('/cgi-bin/department/update', array_merge(compact('id'), $param));
     }
 
     /**
@@ -46,7 +46,7 @@ class Client extends HttpCent
     public function delete($id)
     {
         //
-        return $this->httpGet('/cgi-bin/department/delete', compact('id'));
+        return $this->httpGet('/cgi-bin/department/delete', [ 'id' => $id ]);
     }
 
     /**
@@ -58,7 +58,7 @@ class Client extends HttpCent
      */
     public function list($id=0,$fetch_child= 0)
     {
-        return $this->httpGet('/cgi-bin/department/list',['id'=>$id,'fetch_child'=>$fetch_child]);
+        return $this->httpGet('/cgi-bin/department/list', [ 'id' => $id, 'fetch_child' => $fetch_child ]);
     }
 
 

@@ -18,7 +18,7 @@ class CustomerClient extends BatchClient
      */
     public function list($userid)
     {
-        return $this->httpGet('/cgi-bin/externalcontact/list', ['userid' => $userid]);
+        return $this->httpGet('/cgi-bin/externalcontact/list', [ 'userid' => $userid ]);
     }
 
     /**
@@ -32,7 +32,7 @@ class CustomerClient extends BatchClient
      */
     public function get($externaUserid, $cursor = '')
     {
-        return $this->httpGet('/cgi-bin/externalcontact/list', ['external_userid' => $externaUserid, 'cursor' => $cursor]);
+        return $this->httpGet('/cgi-bin/externalcontact/get', ['external_userid' => $externaUserid, 'cursor' => $cursor]);
     }
 
     /**
@@ -46,7 +46,7 @@ class CustomerClient extends BatchClient
      */
     public function getByUser($userid, $cursor = '', $limit = 100)
     {
-        return $this->httpGet('/cgi-bin/externalcontact/batch/get_by_user', ['userid' => $userid, 'cursor' => $cursor, 'limit' => $limit]);
+        return $this->httpPostJson('/cgi-bin/externalcontact/batch/get_by_user', ['userid' => $userid, 'cursor' => $cursor, 'limit' => $limit]);
     }
 
     /**
@@ -57,10 +57,10 @@ class CustomerClient extends BatchClient
      * @return array|mixed|object|\Psr\Http\Message\ResponseInterface|\saber\WorkWechat\Core\Collection|string
      * @throws \GuzzleHttp\Exception\GuzzleException
      */
-    public function updateRemark($userid,$externalUserid,$param=[])
+    public function updateRemark($userid, $externalUserid, $param = [])
     {
-        $data =['userid' => $userid, 'external_userid' =>$externalUserid];
-        return $this->httpGet('/cgi-bin/externalcontact/batch/get_by_user', array_merge($data,$param));
+        $data = [ 'userid' => $userid, 'external_userid' => $externalUserid ];
+        return $this->httpPostJson('/cgi-bin/externalcontact/batch/get_by_user', array_merge($data, $param));
     }
 
 }
