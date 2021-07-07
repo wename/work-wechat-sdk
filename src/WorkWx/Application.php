@@ -35,6 +35,7 @@ use saber\WorkWechat\WorkWx\Message\Client  as MessageClient;
  * @property JsApiClient               $js_api jsapi
  * @property MessageClient             $message 应用消息
  * @property TransferClient            $transfer 离职&转移
+ * @property TransferClient            $media 素材
  *
  * Class Application
  * @package saber\WorkWechat\WorkWx
@@ -52,5 +53,6 @@ class Application extends ServiceContainer
         \saber\WorkWechat\WorkWx\Agent\ServiceProvider::class,
         \saber\WorkWechat\WorkWx\JsApi\ServiceProvider::class,
         \saber\WorkWechat\WorkWx\Message\ServiceProvider::class,
+        \saber\WorkWechat\WorkWx\Media\ServiceProvider::class,
     ];
 }

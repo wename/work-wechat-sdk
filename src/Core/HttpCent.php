@@ -49,7 +49,6 @@ class HttpCent
         $this->app = $app;
     }
 
-
     /**
      *
      * GET 请求
@@ -87,6 +86,20 @@ class HttpCent
     protected function httpPostJson(string $url, array $data = [], array $query = [])
     {
         return $this->request($url, 'POST', ['query' => $query, 'json' => $data]);
+    }
+
+    /**传文件
+     * @param string $url
+     * @param array $multipart
+     * @param array $query
+     * @param array $headers
+     * @return array|mixed|object|ResponseInterface|Collection|string
+     * @throws AccessTokenNotFindExceptions
+     * @throws NotInstanceofExceptions
+     * @throws \GuzzleHttp\Exception\GuzzleException
+     */
+    protected function httpPostFile(string $url, array $multipart = [], array $query = [],array $headers=[]){
+        return $this->request($url, 'POST', ['query' => $query, 'multipart' => $multipart,'heard'=>$headers]);
     }
 
 
