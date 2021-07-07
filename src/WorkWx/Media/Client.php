@@ -17,15 +17,13 @@ class Client extends HttpCent
     public function upload($type, $file, $fileName = null)
     {
         $multipart = [
-            'contents' => $file
+            [
+                'name' => 'filename',
+                'contents' => $file,
+                'filename' => empty($fileName) ? date('YmdHis').'_'.md5(time()) : $fileName
+            ]
         ];
-        $headers = [];
-        if(!empty($fileName)){
-            $headers = [
-                'Content-Disposition'=>'form-data;filename="'.$fileName.'";'
-            ];
-        }
-        return $this->httpPostFile('/cgi-bin/media/upload', $multipart, [ 'type' => $type ], $headers);
+        return $this->httpPostFile('/cgi-bin/media/upload', $multipart, [ 'type' => $type ]);
     }
 
     /**上传图片
@@ -38,7 +36,11 @@ class Client extends HttpCent
      */
     public function uploadImage($file,$fileName = null){
         $multipart = [
-            'contents' => $file
+            [
+                'name' => 'filename',
+                'contents' => $file,
+                'filename' => empty($fileName) ? date('YmdHis').'_'.md5(time()) : $fileName
+            ]
         ];
         return $this->httpPostFile('/cgi-bin/media/uploadimg', $multipart);
     }
