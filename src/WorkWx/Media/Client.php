@@ -13,6 +13,9 @@ class Client extends HttpCent
      * @param $file
      * @param null|string $fileName
      * @return array|mixed|object|\Psr\Http\Message\ResponseInterface|\saber\WorkWechat\Core\Collection|string
+     * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws \saber\WorkWechat\Core\Exceptions\AccessTokenNotFindExceptions
+     * @throws \saber\WorkWechat\Core\Exceptions\NotInstanceofExceptions
      */
     public function upload($type, $file, $fileName = null)
     {
