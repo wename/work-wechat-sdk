@@ -63,7 +63,7 @@ class Client extends HttpCent
      * @throws \GuzzleHttp\Exception\GuzzleException
      */
     public function getHD($media_id){
-        
+
         return $this->httpGet('cgi-bin/media/get/jssdk', ['media_id'=>$media_id]);
     }
 
