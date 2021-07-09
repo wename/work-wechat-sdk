@@ -39,7 +39,7 @@ use saber\WorkWechat\WorkWx\Service\Client  as ServiceClient;
  * @property MessageClient             $message 应用消息
  * @property TransferClient            $transfer 离职&转移
  * @property MediaClient               $media 素材
- * @property ServiceClient              $service 服务商应用授权
+ * @property ServiceClient              $server 服务商应用授权
  *
  * Class Application
  * @package saber\WorkWechat\WorkWx
