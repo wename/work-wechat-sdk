@@ -4,10 +4,7 @@
 namespace saber\WorkWechat\Core;
 
 
-use GuzzleHttp\Middleware;
-use Psr\Http\Message\RequestInterface;
-use Psr\Http\Message\ResponseInterface;
-use Psr\Log\LogLevel;
+
 use saber\WorkWechat\Core\Exceptions\AccessTokenNotFindExceptions;
 use saber\WorkWechat\Core\Exceptions\InvalidAccessTokenExceptions;
 use saber\WorkWechat\Core\Exceptions\NotInstanceofExceptions;
@@ -35,7 +32,7 @@ class HttpCent
     protected $baseUri = 'https://qyapi.weixin.qq.com';
 
 
-    protected $options = [];
+
 
     /**
      * http 客户端

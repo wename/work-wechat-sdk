@@ -149,4 +149,15 @@ class UserClient extends HttpCent
     }
 
 
+    /**
+     * 获取用户登陆信息
+     * @param $code
+     */
+    public function session($code)
+    {
+        return $this->httpGet('/cgi-bin/user/getuserinfo', ['code' => $code]);
+
+    }
+
+
 }
