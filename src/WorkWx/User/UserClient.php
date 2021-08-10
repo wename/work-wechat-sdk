@@ -152,6 +152,7 @@ class UserClient extends HttpCent
     /**
      * 获取用户登陆信息
      * @param $code
+     * @return array|mixed|object|\saber\WorkWechat\Core\Collection|\saber\WorkWechat\Core\ResponseInterface|string
      */
     public function session($code)
     {
