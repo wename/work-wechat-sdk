@@ -28,7 +28,7 @@ class ServiceProvider implements ServiceProviderInterface
         };
 
         $pimple['contact_way'] = function ($app) {
-            return new CustomerClient($app);
+            return new ContactWayClient($app);
         };
 
         $pimple['transfer'] = function ($app){
