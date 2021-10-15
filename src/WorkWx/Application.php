@@ -20,6 +20,7 @@ use saber\WorkWechat\WorkWx\JsApi\Client  as JsApiClient;
 use saber\WorkWechat\WorkWx\Message\Client  as MessageClient;
 use saber\WorkWechat\WorkWx\Media\Client  as MediaClient;
 use saber\WorkWechat\WorkWx\Service\Client  as ServiceClient;
+use saber\WorkWechat\WorkWx\MiniProgram\Client  as MiniProgramClient;
 
 /**
  * @property UserClient                $user      用户
@@ -40,6 +41,7 @@ use saber\WorkWechat\WorkWx\Service\Client  as ServiceClient;
  * @property TransferClient            $transfer 离职&转移
  * @property MediaClient               $media 素材
  * @property ServiceClient              $server 服务商应用授权
+ * @property MiniProgramClient          $MiniProgram 服务商应用授权
  *
  * Class Application
  * @package saber\WorkWechat\WorkWx
@@ -59,5 +61,6 @@ class Application extends ServiceContainer
         \saber\WorkWechat\WorkWx\Message\ServiceProvider::class,
         \saber\WorkWechat\WorkWx\Media\ServiceProvider::class,
         \saber\WorkWechat\WorkWx\Service\ServiceProvider::class,
+        \saber\WorkWechat\WorkWx\MiniProgram\ServiceProvider::class,
     ];
 }
