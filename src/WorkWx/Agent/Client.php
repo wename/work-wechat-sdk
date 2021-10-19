@@ -16,7 +16,7 @@ class Client extends HttpCent
      */
     public function get($agentId)
     {
-        return $this->httpGet('/cgi-bin/agent/get', ['agent_id' => $agentId]);
+        return $this->httpGet('/cgi-bin/agent/get', ['agentid' => $agentId]);
     }
 
 

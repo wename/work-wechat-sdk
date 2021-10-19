@@ -18,7 +18,6 @@ class ServiceProvider implements ServiceProviderInterface
             return new MessageClient($app);
         };
 
-
         $pimple['group_chat'] = function ($app) {
             return new GroupChatClient($app);
         };
