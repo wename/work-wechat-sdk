@@ -17,6 +17,8 @@ class ServiceProvider implements ServiceProviderInterface
         $pimple['linked_corp'] = function ($app) {
             return new Client($app);
         };
-
+        $pimple['group_corp'] = function($app){
+            return new UpDownClient($app);
+        };
     }
 }
