@@ -40,7 +40,7 @@ class GroupChatClient extends HttpCent
      */
     public function get($chat_id)
     {
-        return $this->httpPostJson('/cgi-bin/externalcontact/groupchat/list', ['chat_id' => $chat_id]);
+        return $this->httpPostJson('/cgi-bin/externalcontact/groupchat/get', ['chat_id' => $chat_id]);
     }
 
 
