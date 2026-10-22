@@ -20,16 +20,16 @@ class BehaviorClient extends HttpCent
      * @param array $userid
      * @param array $partyid
      */
-    public function getUserBehaviorData(int $start_time,int $end_time,array $userid =[],array $partyid=[])
+    public function getUserBehaviorData(int $start_time, int $end_time, array $userid = [], array $partyid = [])
     {
-        $data =[
+        $data = [
             'userid'  => $userid,
             'partyid' => $partyid,
-            'start_time'=>$start_time,
-            'end_time'  =>$end_time
+            'start_time' => $start_time,
+            'end_time'  => $end_time
         ];
 
-        return $this->httpPostJson('/cgi-bin/externalcontact/get_user_behavior_data',$data);
+        return $this->httpPostJson('/cgi-bin/externalcontact/get_user_behavior_data', $data);
     }
 
     /**
@@ -43,7 +43,7 @@ class BehaviorClient extends HttpCent
      * @return array|mixed|object|\Psr\Http\Message\ResponseInterface|\saber\WorkWechat\Core\Collection|string
      * @throws \GuzzleHttp\Exception\GuzzleException
      */
-    public function getGroupLeaderBehaviorData(int $begin_time,int $end_time,array $userList =[],int $order_by=1,int $order_asc=0,int $offset=0, int $limit =500)
+    public function getGroupLeaderBehaviorData(int $begin_time, int $end_time, array $userList = [], int $order_by = 1, int $order_asc = 0, int $offset = 0, int $limit = 500)
     {
         $data = [
             'day_begin_time' => $begin_time,
@@ -57,7 +57,7 @@ class BehaviorClient extends HttpCent
             'limit' => $limit
         ];
 
-        return $this->httpPostJson('/cgi-bin/externalcontact/groupchat/statistic',$data);
+        return $this->httpPostJson('/cgi-bin/externalcontact/groupchat/statistic', $data);
     }
 
     /**
@@ -67,7 +67,8 @@ class BehaviorClient extends HttpCent
      * @return array|mixed|object|\Psr\Http\Message\ResponseInterface|\saber\WorkWechat\Core\Collection|string
      * @throws \GuzzleHttp\Exception\GuzzleException
      */
-    public function getDayBehaviorData(int $begin_time,int $end_time = null,$userList=[]){
+    public function getDayBehaviorData(int $begin_time, ?int $end_time = null, $userList = [])
+    {
         $data = [
             'day_begin_time' => $begin_time,
             'day_end_time' => $end_time,
@@ -76,8 +77,6 @@ class BehaviorClient extends HttpCent
             ],
         ];
 
-        return $this->httpPostJson('/cgi-bin/externalcontact/groupchat/statistic_group_by_day',$data);
+        return $this->httpPostJson('/cgi-bin/externalcontact/groupchat/statistic_group_by_day', $data);
     }
-
-
 }

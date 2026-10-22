@@ -59,7 +59,7 @@ class LogManager implements LoggerInterface
      * @param Config $config
      * @return Logger
      */
-    public function createLogger( $config)
+    public function createLogger($config)
     {
 
         return new Logger('WorkWx', [
@@ -309,6 +309,6 @@ class LogManager implements LoggerInterface
     public function __call($method, $parameters)
     {
 
-        return $this->driver()->$method(...$parameters);
+        return $this->createLogger($this->app['config'])->$method(...$parameters);
     }
 }

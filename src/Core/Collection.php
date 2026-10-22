@@ -1,6 +1,7 @@
 <?php
 
 namespace saber\WorkWechat\Core;
+
 use ArrayAccess;
 use ArrayIterator;
 use Countable;
@@ -74,7 +75,7 @@ class Collection implements ArrayAccess, Countable, IteratorAggregate, JsonSeria
      */
     public function dictionary($items = null, &$indexKey = null)
     {
-        if ($items instanceof self ) {
+        if ($items instanceof self) {
             $items = $items->all();
         }
 
@@ -184,12 +185,12 @@ class Collection implements ArrayAccess, Countable, IteratorAggregate, JsonSeria
         return $this->convertToArray($this->items);
     }
 
-    public function get($key,$value=null)
+    public function get($key, $value = null)
     {
-        if (isset($this->items[$key])){
+        if (isset($this->items[$key])) {
             return $this->items[$key];
         }
-        if (!empty($value)){
+        if (!empty($value)) {
             return $value;
         }
         return  null;
@@ -228,17 +229,17 @@ class Collection implements ArrayAccess, Countable, IteratorAggregate, JsonSeria
 
 
     // ArrayAccess
-    public function offsetExists($offset)
+    public function offsetExists($offset): bool
     {
         return array_key_exists($offset, $this->items);
     }
 
-    public function offsetGet($offset)
+    public function offsetGet($offset): mixed
     {
         return $this->items[$offset];
     }
 
-    public function offsetSet($offset, $value)
+    public function offsetSet($offset, $value): void
     {
         if (is_null($offset)) {
             $this->items[] = $value;
@@ -247,25 +248,25 @@ class Collection implements ArrayAccess, Countable, IteratorAggregate, JsonSeria
         }
     }
 
-    public function offsetUnset($offset)
+    public function offsetUnset($offset): void
     {
         unset($this->items[$offset]);
     }
 
     //Countable
-    public function count()
+    public function count(): int
     {
         return count($this->items);
     }
 
     //IteratorAggregate
-    public function getIterator()
+    public function getIterator(): \Traversable
     {
         return new ArrayIterator($this->items);
     }
 
     //JsonSerializable
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         return $this->toArray();
     }
