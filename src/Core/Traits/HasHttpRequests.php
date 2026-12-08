@@ -25,8 +25,7 @@ trait HasHttpRequests
     /**
      * @var array
      */
-    protected $middlewares = [
-    ];
+    protected $middlewares = [];
 
     /**
      * @var \GuzzleHttp\HandlerStack
@@ -100,7 +99,7 @@ trait HasHttpRequests
      *
      * @return $this
      */
-    public function pushMiddleware(callable $middleware, string $name = null)
+    public function pushMiddleware(callable $middleware, ?string $name = null)
     {
         if (!is_null($name)) {
             $this->middlewares[$name] = $middleware;
@@ -152,16 +151,15 @@ trait HasHttpRequests
     }
 
 
-    protected function  responseHander(ResponseInterface $response):array
+    protected function  responseHander(ResponseInterface $response): array
     {
 
-        /**
-         * @var $logger LogManager
-         */
+        /** @var LogManager $logger */
         $logger = $this->app['logger'];
-        $logger->info($response->getStatusCode(),['headers'=>$response->getHeaders(),'body'=>$response->getBody()->getContents()]);
+        $body   = $response->getBody()->getContents();
+        $logger->info((string) $response->getStatusCode(), ['headers' => $response->getHeaders(), 'body' => $body]);
 
-        return  \GuzzleHttp\json_decode($response->getBody()->getContents(),true);
+        return json_decode($body, true);
     }
 
     /**
@@ -218,9 +216,9 @@ trait HasHttpRequests
             $options['headers'] = array_merge($options['headers'] ?? [], ['Content-Type' => 'application/json']);
 
             if (empty($options['json'])) {
-                $options['body'] = \GuzzleHttp\json_encode($options['json'], JSON_FORCE_OBJECT);
+                $options['body'] = json_encode($options['json'], JSON_FORCE_OBJECT);
             } else {
-                $options['body'] = \GuzzleHttp\json_encode($options['json'], JSON_UNESCAPED_UNICODE);
+                $options['body'] = json_encode($options['json'], JSON_UNESCAPED_UNICODE);
             }
 
             unset($options['json']);
@@ -245,6 +243,6 @@ trait HasHttpRequests
                 : $handler;
         }
 
-        return \GuzzleHttp\choose_handler();
+        return \GuzzleHttp\Utils::chooseHandler();
     }
 }

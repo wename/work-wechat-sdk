@@ -38,25 +38,24 @@ class ServiceContainer extends Container
 
         parent::__construct($values);
         $this->registerProviders($this->getProviders());
-
     }
 
     /**
      * 获取配置文件
      * @return array
      */
-        public function getConfig()
+    public function getConfig()
     {
         $base = [
             // http://docs.guzzlephp.org/en/stable/request-options.html
             'http' => [
                 'timeout' => 30.0,
-                'base_url' => 'https://qyapi.weixin.qq.com'
+                'base_uri' => 'https://qyapi.weixin.qq.com'
             ],
 
-            'log'=>[
-                  'path'=>'F:/test/WorkWx/test/dd.log',
-                  'template' => "\"{method}  {target} HTTP/{version}\" [{req_body}]  [{res_body}] {code}  {res_header_Content-Length}"
+            'log' => [
+                'path' => 'F:/test/WorkWx/test/dd.log',
+                'template' => "\"{method}  {target} HTTP/{version}\" [{req_body}]  [{res_body}] {code}  {res_header_Content-Length}"
             ]
 
         ];
@@ -97,7 +96,7 @@ class ServiceContainer extends Container
 
     public function shouldDelegate($id)
     {
-        $this->config->get('delegation.enabled');
+        return (bool) ($this->config['delegation']['enabled'] ?? false);
     }
 
     /**

@@ -2,6 +2,7 @@
 
 
 namespace saber\WorkWechat\Tests;
+
 use PHPUnit\Framework\TestCase;
 use saber\WorkWechat\Core\Interfaces\TokenHandleInterface;
 use saber\WorkWechat\Factory;
@@ -11,11 +12,11 @@ class TokenTest implements TokenHandleInterface
 
     public static function getInstance(): TokenHandleInterface
     {
-        // TODO: Implement getInstance() method.
+        return new static();
     }
 
     public function getAccessToken(): string
     {
-        // TODO: Implement getAccessToken() method.
+        return 'test-token';
     }
 }

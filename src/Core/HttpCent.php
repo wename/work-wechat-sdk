@@ -99,8 +99,9 @@ class HttpCent
      * @throws NotInstanceofExceptions
      * @throws \GuzzleHttp\Exception\GuzzleException
      */
-    protected function httpPostFile(string $url, array $multipart = [], array $query = [],array $headers=[]){
-        return $this->request($url, 'POST', ['query' => $query, 'multipart' => $multipart,'heard'=>$headers]);
+    protected function httpPostFile(string $url, array $multipart = [], array $query = [], array $headers = [])
+    {
+        return $this->request($url, 'POST', ['query' => $query, 'multipart' => $multipart, 'headers' => $headers]);
     }
 
 
@@ -175,7 +176,7 @@ class HttpCent
             function (
                 $retries,
                 RequestInterface $request,
-                ResponseInterface $response = null
+                ?ResponseInterface $response = null
             ) {
                 // Limit the number of retries to 2
                 if ($response && $body = $response->getBody()) {
@@ -184,7 +185,6 @@ class HttpCent
                     if (!empty($response['errcode']) && in_array(abs($response['errcode']), [40001, 40014, 42001], true)) {
                         $this->app['logger']->debug($response['errmsg']);
                         throw new InvalidAccessTokenExceptions($response['errmsg']);
-
                     }
 
                     return  false;
@@ -197,5 +197,4 @@ class HttpCent
             }
         );
     }
-
 }

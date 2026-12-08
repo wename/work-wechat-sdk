@@ -1,8 +1,10 @@
 <?php
 
 namespace saber\WorkWechat\Core\Http;
+
 use GuzzleHttp\Psr7\Response as GuzzleResponse;
 use Psr\Http\Message\ResponseInterface;
+use saber\WorkWechat\Core\Collection;
 
 class Response extends GuzzleResponse
 {
@@ -53,10 +55,6 @@ class Response extends GuzzleResponse
     {
         $content = $this->removeControlCharacters($this->getBodyContents());
 
-        if (false !== stripos($this->getHeaderLine('Content-Type'), 'xml') || 0 === stripos($content, '<xml')) {
-            return XML::parse($content);
-        }
-
         $array = json_decode($content, true, 512, JSON_BIGINT_AS_STRING);
 
         if (JSON_ERROR_NONE === json_last_error()) {
@@ -99,6 +97,6 @@ class Response extends GuzzleResponse
      */
     protected function removeControlCharacters(string $content)
     {
-        return \preg_replace('/[\x00-\x1F\x80-\x9F]/u', '', $content);
+        return \preg_replace('/[\x00-\x1F\x80-\x9F]/u', '', $content) ?? '';
     }
 }
